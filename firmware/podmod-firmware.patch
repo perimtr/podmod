@@ -226,7 +226,7 @@ index a09d81de..3d78fdad 100644
 -    }
 +    if (battery_level() >= 0)
 +        simplelist_addline("Battery: %d%%", battery_level());
-+    simplelist_setline("Version: 1.0");
++    simplelist_setline("Version: 1.1");
 +    simplelist_addline("Rockbox %s", rbversion);
  
      return action;
