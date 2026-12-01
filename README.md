@@ -49,6 +49,7 @@ Mac-formatted. Expect to adapt it for anything else.
 | `firmware/build.sh` | Fetches Rockbox at the pinned commit, applies the patch, builds the firmware |
 | `firmware/mklogo.py`, `logo-placeholder.txt` | Startup logo generator and a neutral placeholder drawing |
 | `tools/build-toolchain.sh` | Builds Rockbox's ARM compiler (GCC 9.5) on Apple Silicon without Homebrew |
+| `tools/build-simulator.sh` | Builds SDL2, the Rockbox simulator, `convbdf` and `ipodpatcher` on Apple Silicon without Homebrew |
 | `theme/podmod/.rockbox/` | Files copied to the iPod: theme, now-playing screen, font, Music menu, settings |
 | `install-theme.sh` | Copies the theme files to a mounted iPod and verifies them |
 | `install-rockbox.sh` | First-time conversion of a Mac-formatted mini to FAT32 with Rockbox (erases the iPod) |
@@ -80,6 +81,18 @@ unzip -o firmware/out/rockbox-full.zip -d /Volumes/IPOD
 
 Restart the iPod, then pick **iPod Clean** under Settings > Advanced > Theme
 Settings > Browse Theme Files.
+
+The simulator screenshots and `install-rockbox.sh` need a few more tools.
+This builds them, including the simulator itself, and does not need the ARM
+compiler:
+
+```bash
+tools/build-simulator.sh
+```
+
+Then, for example, `theme/tools/simshot.sh theme/tools/settings.txt out.png`
+writes a contact sheet of the Settings screens. The music screens expect your
+own tagged test files under `src/rockbox/build-sim/simdisk/Music`.
 
 `install-rockbox.sh` is for the very first install on a Mac-formatted mini. It
 checks the disk against the geometry of the device it was written for and
