@@ -56,6 +56,7 @@ Mac-formatted. Expect to adapt it for anything else.
 | `fonts/embolden.py` | Makes the bold menu font from a bitmap font while keeping narrow gaps open |
 | `lang/mklang.py` | Renames a handful of Rockbox menu strings (for example "Database" to "Music") |
 | `simulator/`, `theme/tools/` | Patch and scripts for headless screenshots from the Rockbox simulator |
+| `theme/tools/mkfixtures.py` | Writes the test music library the screenshots are taken with |
 
 ## Building
 
@@ -90,9 +91,20 @@ compiler:
 tools/build-simulator.sh
 ```
 
-Then, for example, `theme/tools/simshot.sh theme/tools/settings.txt out.png`
-writes a contact sheet of the Settings screens. The music screens expect your
-own tagged test files under `src/rockbox/build-sim/simdisk/Music`.
+The music screens need a library to show. This writes a small one (tagged
+silent FLAC files and three playlists) into the simulator's disk and builds its
+database:
+
+```bash
+theme/tools/mkfixtures.py
+```
+
+```bash
+theme/tools/simshot.sh theme/tools/dbinit.txt -
+```
+
+Then, for example, `theme/tools/simshot.sh theme/tools/music.txt out.png`
+writes a contact sheet of the Music screens.
 
 `install-rockbox.sh` is for the very first install on a Mac-formatted mini. It
 checks the disk against the geometry of the device it was written for and

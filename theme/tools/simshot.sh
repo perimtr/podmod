@@ -14,4 +14,8 @@ P=$!
 for _ in $(seq 1 90); do kill -0 $P 2>/dev/null || break; sleep 1; done
 kill -9 $P 2>/dev/null && echo "simulator killed after timeout" || true
 grep -iE 'skin|pars|error|fail' sim.log | head -10 || true
-python3 "$ROOT/theme/tools/sheet.py" "$2" 3 "${3:-3}" simdisk/dump*.bmp
+if ls simdisk/dump*.bmp >/dev/null 2>&1; then
+  python3 "$ROOT/theme/tools/sheet.py" "$2" 3 "${3:-3}" simdisk/dump*.bmp
+else
+  echo "the input script took no screenshots; no contact sheet written"
+fi
